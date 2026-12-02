@@ -41,7 +41,7 @@ menu.addEventListener('focusout', event => {
 });
 window.addEventListener('pageshow', closeMenu);
 
-const weddingTime = Date.parse('2027-09-15T18:00:00+02:00');
+const weddingTime = Date.parse('2027-09-15T16:00:00+02:00');
 const counter = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
 function tick() {
   const seconds = Math.max(0, Math.floor((weddingTime - Date.now()) / 1000));
