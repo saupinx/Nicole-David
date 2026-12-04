@@ -7,12 +7,20 @@
     <meta content="Nicole &amp; David invite you to celebrate their wedding in Sicily, 15 September 2027." name="description">
     <meta content="noindex,nofollow" name="robots">
     <title>Nicole &amp; David — Together in Sicily</title>
+    <style>
+      html.door-pending { background:#391c1d; overflow:hidden; }
+      html.door-pending .invitation { visibility:hidden; }
+      html.door-pending #door-intro[hidden] { display:block !important; }
+      html.door-pending #door-intro { position:fixed; inset:0; z-index:1000; background:#391c1d; }
+    </style>
     <script>
     (function () {
       var page = document.documentElement;
       if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         page.classList.add('door-pending');
-        setTimeout(function () { page.classList.remove('door-pending'); }, 6500);
+        setTimeout(function () {
+          if (page.classList.contains('door-pending')) page.classList.remove('door-pending', 'door-lock');
+        }, 6500);
       }
       try {
         if (localStorage.getItem('nd-theme') === 'moonlight') page.dataset.theme = 'moonlight';
@@ -22,18 +30,18 @@
     <link href="assets/favicon.svg" rel="icon" type="image/svg+xml">
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=optional" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
     <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=optional" rel="stylesheet">
     </noscript>
-    <link href="styles.css" rel="stylesheet">
-    <link href="live-doors.css" rel="stylesheet">
+    <link href="styles.css?v=17" rel="stylesheet">
+    <link href="live-doors.css?v=17" rel="stylesheet">
     <link rel="preload" as="image" href="assets/royal-frame.webp">
     <link rel="preload" as="image" href="assets/royal-left.webp">
     <link rel="preload" as="image" href="assets/royal-right.webp">
-    <script defer src="live-doors.js"></script>
+    <script defer src="live-doors.js?v=17"></script>
     <script defer src="config.js"></script>
-    <script defer src="main.js"></script>
+    <script defer src="main.js?v=17"></script>
   </head>
   <body>
     <div class="door-intro" id="door-intro" role="region" aria-label="Opening the wedding invitation" hidden>
@@ -85,7 +93,7 @@
           <img alt="" aria-hidden="true" class="art corner hero-corner" decoding="async" loading="lazy" src="assets/ornaments/floral-corner.webp" width="568" height="534">
           <div aria-hidden="true" class="hero-halo"></div>
           <div class="hero-inner">
-            <img alt="" aria-hidden="true" class="art hero-crest" decoding="async" loading="lazy" fetchpriority="high" src="assets/ornaments/gold-crown-mobile.webp" width="720" height="240">
+            <img alt="" aria-hidden="true" class="art hero-crest" decoding="async" loading="eager" fetchpriority="high" src="assets/ornaments/gold-crown-mobile.webp" width="720" height="240">
             <p class="kicker hero-kicker">A wedding in the heart of Sicily</p>
             <h1 id="couple-names">Nicole <span>&amp;</span> David</h1>
             <p class="wedding-date">15 September 2027</p>

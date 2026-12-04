@@ -1,20 +1,20 @@
 html.door-lock { overflow: hidden; overscroll-behavior: none; }
 .door-intro { display: none; position: fixed; z-index: 1000; top: 0; bottom: 0; left: 50%; width: min(100%, 480px); transform: translateX(-50%); overflow: hidden; isolation: isolate; }
 @media (orientation: landscape) and (max-height: 599px) and (any-pointer: coarse) { .door-intro { width: 100%; } }
-.door-stage { position: absolute; top:0; bottom:0; left:50%; width:max(100%, 60vh); width:max(100%, 60dvh); transform:translateX(-50%); perspective:850px; perspective-origin:center 52%; }
+.door-stage { position: absolute; top:0; bottom:0; left:50%; width:max(100%, 60vh); width:max(100%, 60svh); transform:translateX(-50%); perspective:850px; perspective-origin:center 52%; }
 .door-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; pointer-events:none; z-index:3; }
 .door { position:absolute; top:0; bottom:0; backface-visibility:hidden; will-change:transform,opacity; }
 .door img { display:block; width:100%; height:100%; object-fit:fill; }
 .door-left { left:17.736185%; width:32.352941%; transform-origin:left center; }
 .door-right { left:50.000000%; width:31.639929%; transform-origin:right center; }
-.door-intro.is-opening .door-left { animation:door-left 3.2s cubic-bezier(.48,.02,.23,1) both; }
-.door-intro.is-opening .door-right { animation:door-right 3.2s cubic-bezier(.48,.02,.23,1) both; }
-.door-intro.is-opening .door-stage { animation:door-stage-exit 3.2s ease-in-out both; }
-@keyframes door-left { 0%, 15% {transform:rotateY(0); opacity:1;} 85% {opacity:1;} 100% {transform:rotateY(96deg); opacity:0;} }
-@keyframes door-right { 0%, 15% {transform:rotateY(0); opacity:1;} 85% {opacity:1;} 100% {transform:rotateY(-96deg); opacity:0;} }
-@keyframes door-stage-exit { 0%, 58% {transform:translateX(-50%) scale(1); opacity:1;} 84% {opacity:1;} 100% {transform:translateX(-50%) scale(2.65); opacity:0;} }
+.door-intro.is-opening .door-left { animation:door-left 2.8s cubic-bezier(.48,.02,.23,1) both; }
+.door-intro.is-opening .door-right { animation:door-right 2.8s cubic-bezier(.48,.02,.23,1) both; }
+.door-intro.is-opening .door-stage { animation:door-stage-exit 2.8s ease-in-out both; }
+@keyframes door-left { 0%, 15% {transform:rotateY(0); opacity:1;} 85% {opacity:1;} 100% {transform:rotateY(88deg); opacity:0;} }
+@keyframes door-right { 0%, 15% {transform:rotateY(0); opacity:1;} 85% {opacity:1;} 100% {transform:rotateY(-88deg); opacity:0;} }
+@keyframes door-stage-exit { 0%, 58% {transform:translateX(-50%) scale(1); opacity:1;} 84% {opacity:1;} 100% {transform:translateX(-50%) scale(1); opacity:0;} }
 .door-skip { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); border: 1px solid #96774f80; border-radius: 30px; padding: 10px 16px; background: #f5ead9e8; color: #5b4031; font: 13px/1.2 Georgia,serif; min-height: 44px; }
-.door-intro.is-opening .door-skip { animation: skip-fade 3.2s linear both; }
+.door-intro.is-opening .door-skip { animation: skip-fade 2.8s linear both; }
 @keyframes skip-fade { 0%, 65% {opacity: 1;} 100% {opacity: 0;} }
 @media (prefers-reduced-motion: reduce) { .door-intro { display:none !important; } }
 
@@ -23,3 +23,16 @@ html.door-pending .door-intro:not([hidden]), .door-intro.is-opening:not([hidden]
 /* The transparent portal exposes the actual document beneath it. */
 .door-stage, .door-frame, .door { pointer-events:none; }
 .door-intro { background:transparent; }
+
+/* V17: prevent a flash of the invitation before the doors are ready. */
+html.door-pending #door-intro { inset:0 auto 0 50%; width:min(100%, 480px); background:#391c1d; }
+html.door-pending #door-intro:not(.is-ready) .door-stage { visibility:hidden; }
+html.door-pending .door-intro .door-skip { visibility:visible; }
+.door-intro.is-opening { background:transparent; }
+@media (orientation: landscape) and (max-height: 599px) and (any-pointer: coarse) {
+  html.door-pending #door-intro { width:100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.door-pending #door-intro[hidden] { display:none !important; }
+  html.door-pending .invitation { visibility:visible; }
+}

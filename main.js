@@ -127,15 +127,3 @@ form.addEventListener('submit', async event => {
 });
 form.hidden = false;
 document.getElementById('rsvp-availability').hidden = true;
-
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('art-arrived');
-        observer.unobserve(entry.target);
-      }
-    }
-  }, {threshold: .15});
-  document.querySelectorAll('.chapter .art:not(.corner), .chapter-divider img').forEach(element => observer.observe(element));
-}

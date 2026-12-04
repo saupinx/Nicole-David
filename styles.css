@@ -287,3 +287,26 @@ body { width: min(100%, 480px); margin-inline: auto; }
 
 .rsvp .reminder-opt-in { align-items: flex-start; font-size: .87rem; line-height: 1.5; margin: .85rem 0; }
 .rsvp .reminder-opt-in input { margin-top: .15rem; }
+
+/* V17: stable mobile layout and lightweight scrolling. */
+html { scroll-behavior:auto; scrollbar-gutter:stable; }
+body { overflow-wrap:break-word; }
+.scenery { inset:0; margin-inline:auto; transform:none; contain:paint; }
+.scene-night { transition:none; }
+html[data-theme="daylight"] .scene-night,
+html[data-theme="moonlight"] .scene-day { background-image:none; opacity:0; }
+.hero { gap:.75rem; padding-top:clamp(.85rem, 2.5svh, 1.5rem); }
+.hero-inner { min-width:0; }
+.hero h1 { font-size:clamp(2.4rem, 10.5vw, 3.45rem); }
+.hero-crest { width:clamp(7rem, 34vw, 10.5rem); margin-bottom:.65rem; }
+.art-arrived { animation:none; }
+@media (max-height:680px) and (orientation:portrait) {
+  .hero { gap:.4rem; padding-top:.75rem; }
+  .hero h1 { margin:.35rem 0 .55rem; }
+  .hero-crest { width:7rem; margin-bottom:.4rem; }
+  .hero-spray { height:2rem; margin:.4rem auto .55rem; }
+}
+@media (orientation:landscape) and (max-height:599px) and (any-pointer:coarse) {
+  .hero h1 { font-size:clamp(2.4rem, 8vh, 3.2rem); }
+  .hero-crest { width:7rem; }
+}
