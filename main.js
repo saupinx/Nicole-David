@@ -59,7 +59,7 @@ function syncClock() {
 syncClock();
 document.addEventListener('visibilitychange', syncClock);
 
-for (const group of ['bank', 'zelle']) {
+for (const group of ['zelle']) {
   document.querySelectorAll('[data-' + group + ']').forEach(element => {
     const key = element.dataset[group];
     element.textContent = (config[group] && config[group][key]) || 'To be provided';
